@@ -1,126 +1,43 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Administrator — Smart Hotspot</title>
+    <title>Administrator Login — Smart Hotspot</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Plus Jakarta Sans', sans-serif; } </style>
-
-    <style id="charcoal-white-theme">
-        :root { color-scheme: dark; --surface:#171717; --surface-raised:#202020; --surface-soft:#262626; --line:#383838; --muted:#a3a3a3; --paper:#f5f5f5; }
-        html { scroll-behavior:smooth; background:var(--surface); }
-        body { background:var(--surface)!important; color:var(--paper)!important; font-family:'Plus Jakarta Sans',sans-serif; }
-        ::selection { background:#e5e5e5!important; color:#171717!important; }
-        nav { background:rgba(23,23,23,.92)!important; border-color:var(--line)!important; box-shadow:0 8px 30px rgba(0,0,0,.16); }
-        main { max-width:1280px!important; }
-        main > .grid > div,
-        main > div[x-show],
-        main > div.bg-slate-900\/60 { background:var(--surface-raised)!important; border:1px solid var(--line)!important; box-shadow:0 14px 40px rgba(0,0,0,.16)!important; }
-        [class*="bg-slate-950"] { background-color:#171717!important; }
-        [class*="bg-slate-900"] { background-color:#202020!important; }
-        [class*="bg-slate-800"] { background-color:#2b2b2b!important; }
-        [class*="border-slate-"] { border-color:var(--line)!important; }
-        [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]) { border-color:var(--line)!important; }
-        [class*="text-slate-100"],[class*="text-slate-200"],[class*="text-white"] { color:#f5f5f5!important; }
-        [class*="text-slate-300"],[class*="text-slate-400"],[class*="text-slate-500"] { color:var(--muted)!important; }
-        [class*="text-cyan-"],[class*="text-blue-"],[class*="text-indigo-"],[class*="text-purple-"] { color:#e5e5e5!important; }
-        [class*="from-cyan-"],[class*="to-blue-"],[class*="bg-gradient-to-"] { background-image:none!important; }
-        button[class*="from-cyan-"],button[class*="to-blue-"] { background:#f5f5f5!important; color:#171717!important; border:1px solid #f5f5f5!important; box-shadow:none!important; }
-        button[class*="from-cyan-"]:hover,button[class*="to-blue-"]:hover { background:#d4d4d4!important; }
-        [class*="focus:border-cyan-"]:focus { border-color:#e5e5e5!important; box-shadow:0 0 0 3px rgba(229,229,229,.1); }
-        input,select { color:#f5f5f5!important; background:#171717!important; border-color:var(--line)!important; }
-        input::placeholder { color:#737373!important; }
-        table { min-width:760px; }
-        thead { background:#262626!important; }
-        tbody tr { transition:background .18s ease; }
-        tbody tr:hover { background:rgba(255,255,255,.035)!important; }
-        th { color:#a3a3a3!important; font-weight:600; letter-spacing:.08em; }
-        td { color:#e5e5e5; }
-        .rounded-3xl { border-radius:22px!important; }
-        .rounded-2xl { border-radius:16px!important; }
-        button,a,input,select { transition:all .2s ease; }
-        button:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid #e5e5e5; outline-offset:2px; }
-        @media (max-width:640px) {
-            nav > div { min-height:68px; height:auto!important; padding-top:12px; padding-bottom:12px; gap:12px; align-items:flex-start!important; }
-            nav > div > div:first-child p { max-width:175px; }
-            nav > div > div:last-child { flex-wrap:wrap; justify-content:flex-end; }
-            main { padding-top:24px!important; }
-            main > div:nth-of-type(2) { align-items:stretch!important; }
-            main input[type="text"] { width:100%!important; }
-        }
-        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; } }
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{font-family:'Plus Jakarta Sans',sans-serif}
+        body{background:#f6f6f4;color:#202020}
+        .field{width:100%;border:1px solid #e5e5e3;border-radius:12px;padding:13px 14px;font-size:13px;outline:none;background:#fff;color:#202020}
+        .field:focus{border-color:#555;box-shadow:0 0 0 3px #2020200d}
+        .btn{width:100%;border-radius:12px;background:#202020;color:#fff;padding:13px;font-size:12px;font-weight:700;transition:.2s}
+        .btn:hover{background:#3b3b3b;transform:translateY(-1px)}
+        [x-cloak]{display:none!important}
     </style>
-
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-
-    <!-- Efek Cahaya Latar Belakang -->
-    <div class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="w-full max-w-md relative z-10" x-data="{ showPass: false }">
-        <div class="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-6">
-
-            <!-- Header -->
-            <div class="text-center space-y-2">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-cyan-500/25">
-                    SH
-                </div>
-                <h1 class="text-xl font-bold tracking-tight text-white">Portal Administrator</h1>
-                <p class="text-xs text-slate-400">Smart Hotspot Management System • TKJ & RPL</p>
-            </div>
-
-            <!-- Alert Error -->
-            @if ($errors->any())
-                <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
-            <!-- Form Login -->
-            <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
-                @csrf
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Email Administrator</label>
-                    <input type="email" name="email" value="{{ old('email', 'admin@hotspot.local') }}" required autofocus
-                           placeholder="admin@hotspot.local"
-                           class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 transition">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-slate-400 mb-1.5">Password</label>
-                    <div class="relative">
-                        <input :type="showPass ? 'text' : 'password'" name="password" required
-                               placeholder="••••••••"
-                               class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-3 pr-16 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 transition">
-                        <button type="button" @click="showPass = !showPass"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-cyan-400 font-medium">
-                            <span x-text="showPass ? 'Sembunyi' : 'Lihat'"></span>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between text-xs text-slate-400">
-                    <label class="inline-flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="remember" class="rounded border-slate-700 bg-slate-950 text-cyan-500 focus:ring-0">
-                        <span>Ingat sesi saya</span>
-                    </label>
-                </div>
-
-                <button type="submit"
-                        class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer">
-                    Masuk ke Dashboard
-                </button>
+<body class="flex min-h-screen items-center justify-center p-5">
+    <main class="grid w-full max-w-5xl overflow-hidden rounded-[26px] border border-neutral-200 bg-white shadow-[0_24px_80px_rgba(0,0,0,.07)] md:grid-cols-2">
+        <section class="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-[#202020] p-10 text-white md:flex">
+            <div class="absolute -right-28 -top-28 h-80 w-80 rounded-full border border-white/10"></div>
+            <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10"></div>
+            <div class="relative z-10 flex items-center gap-3"><div class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 text-xs font-extrabold">SH</div><span class="text-sm font-extrabold tracking-tight">Smart Hotspot</span></div>
+            <div class="relative z-10"><p class="mb-4 text-[10px] font-bold uppercase tracking-[.2em] text-neutral-400">Network management system</p><h1 class="max-w-sm text-4xl font-extrabold leading-tight tracking-tight">Manage your network. <span class="text-neutral-400">Stay connected.</span></h1><p class="mt-5 max-w-xs text-xs leading-6 text-neutral-400">Kelola pengguna, pantau sesi aktif, dan awasi performa router MikroTik dalam satu dashboard.</p></div>
+            <div class="relative z-10 flex items-center justify-between text-[10px] text-neutral-500"><span>TKJ × RPL</span><span>SMART HOTSPOT · ADMIN</span></div>
+        </section>
+        <section class="flex min-h-[570px] flex-col justify-center p-7 sm:p-12" x-data="{showPass:false}">
+            <div class="mb-10 md:hidden"><div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#202020] text-xs font-extrabold text-white">SH</div><p class="mt-3 text-sm font-extrabold">Smart Hotspot</p></div>
+            <div class="mb-8"><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-neutral-400">Welcome back</p><h2 class="mt-2 text-2xl font-extrabold tracking-tight">Administrator Login</h2><p class="mt-2 text-xs text-neutral-500">Masuk untuk mengelola jaringan hotspot.</p></div>
+            @if ($errors->any())<div class="mb-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700">{{ $errors->first() }}</div>@endif
+            <form action="{{ route('login.post') }}" method="POST" class="space-y-5">@csrf
+                <div><label class="mb-2 block text-[11px] font-bold text-neutral-700">Email Administrator</label><input type="email" name="email" value="{{ old('email', 'admin@hotspot.local') }}" required autofocus placeholder="admin@hotspot.local" class="field"></div>
+                <div><label class="mb-2 block text-[11px] font-bold text-neutral-700">Password</label><div class="relative"><input :type="showPass?'text':'password'" name="password" required placeholder="Masukkan password" class="field pr-16"><button type="button" @click="showPass=!showPass" class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold text-neutral-500 hover:text-black" x-text="showPass?'Sembunyikan':'Lihat'"></button></div></div>
+                <label class="flex items-center gap-2 text-[11px] font-medium text-neutral-500"><input type="checkbox" name="remember" class="rounded border-neutral-300"> Ingat sesi saya</label>
+                <button type="submit" class="btn">Masuk ke Dashboard <span class="ml-1">→</span></button>
             </form>
-
-            <div class="pt-4 border-t border-slate-800/80 text-center">
-                <p class="text-[11px] text-slate-500">Akses khusus pengelola jaringan. Terhubung ke MikroTik API.</p>
-            </div>
-        </div>
-    </div>
-
+            <div class="mt-10 border-t border-neutral-100 pt-5 text-center text-[10px] text-neutral-400">Akses khusus pengelola jaringan · MikroTik API</div>
+        </section>
+    </main>
 </body>
 </html>
