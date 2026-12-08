@@ -21,7 +21,7 @@
 </head>
 <body class="flex min-h-screen items-center justify-center p-5">
     <main class="grid w-full max-w-5xl overflow-hidden rounded-[24px] border border-neutral-200 bg-white shadow-[0_24px_80px_rgba(0,0,0,.07)] md:grid-cols-2">
-        <section class="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-[#171717] p-10 text-white md:flex">
+        <section class="relative hidden min-h-142.5 flex-col justify-between overflow-hidden bg-[#171717] p-10 text-white md:flex">
             <div class="absolute -right-28 -top-28 h-80 w-80 rounded-full border border-white/10"></div>
             <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/10"></div>
             <div class="relative z-10 flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white text-[11px] font-extrabold text-[#171717]">SH</span><span class="text-sm font-extrabold tracking-tight">Smart Hotspot</span></div>
