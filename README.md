@@ -37,7 +37,6 @@ Sistem manajemen jaringan Wi-Fi Hotspot berbasis web yang dikembangkan sebagai p
 | :--- | :--- |
 | **RPL** | Pengembangan aplikasi backend & frontend Laravel, integrasi library RouterOS API, perancangan UI/UX dashboard admin, serta pembuatan template HTML *captive portal*. |
 | **TKJ** | Perancangan topologi jaringan, konfigurasi MikroTik RB941-2nD-TC (Hotspot Server, User Profile, API Service), setup server Debian + Nginx, konfigurasi Cloudflare Tunnel, serta unggah file portal ke router. |
-
 ---
 
 ## Teknologi & Spesifikasi
