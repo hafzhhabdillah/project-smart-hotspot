@@ -46,7 +46,7 @@
     users: {{ Js::from($users) }}
 })">
     <div x-show="mobileMenu" x-cloak @click="mobileMenu=false" class="mobile-overlay fixed inset-0 z-40 sm:hidden"></div>
-    <aside class="sidebar fixed inset-y-0 left-0 z-50 flex w-[258px] flex-col bg-[#171717] px-5 py-6">
+    <aside x-bind:class="mobileMenu ? 'mobile-open' : ''" class="sidebar fixed inset-y-0 left-0 z-50 flex w-[258px] flex-col bg-[#171717] px-5 py-6">
         <a href="{{ route('admin.dashboard') }}" class="mb-9 flex items-center gap-3 px-1">
             <span class="sidebar-logo flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white text-[11px] font-extrabold tracking-tight text-[#171717]">SH</span>
             <span class="brand-copy"><span class="block text-[13px] font-extrabold tracking-tight text-white">Smart Hotspot</span><span class="mt-0.5 block text-[9px] font-semibold tracking-[.13em] text-neutral-500">NETWORK MANAGEMENT</span></span>
