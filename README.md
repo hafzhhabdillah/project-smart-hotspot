@@ -122,7 +122,7 @@ Atur nilai berikut di file **`.env`** sesuai alamat router dan akun API milikmu:
 
 ```env
 MIKROTIK_HOST=192.168.88.1
-MIKROTIK_PORT=8729
+MIKROTIK_PORT=8728
 MIKROTIK_USERNAME=admin
 MIKROTIK_PASSWORD=
 ```
