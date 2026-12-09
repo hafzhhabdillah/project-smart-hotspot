@@ -11,19 +11,19 @@ class MikrotikService
     protected ?Client $client = null;
 
     public function __construct()
-    {
-        try {
-            $this->client = new Client([
-                'host' => env('MIKROTIK_HOST', '192.168.88.1'),
-                'user' => env('MIKROTIK_USER', 'admin'),
-                'pass' => env('MIKROTIK_PASS', ''),
-                'port' => (int) env('MIKROTIK_PORT', 8728),
-                'timeout' => 5,
-            ]);
-        } catch (Exception $e) {
-            $this->client = null;
-        }
+{
+    try {
+        $this->client = new Client([
+            'host' => config('mikrotik.host'),
+            'user' => config('mikrotik.username'),
+            'pass' => config('mikrotik.password'),
+            'port' => (int) config('mikrotik.port', 8728),
+            'timeout' => 5,
+        ]);
+    } catch (Exception $e) {
+        $this->client = null;
     }
+}
 
     public function isConnected(): bool
     {
