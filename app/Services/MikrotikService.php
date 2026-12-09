@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use Exception;
 use RouterOS\Client;
 use RouterOS\Query;
 use Throwable;
